@@ -379,7 +379,13 @@ def ask_claude(question):
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": question}]
         )
-        return format_for_slack(message.content[0].text)
+        answer = "".join(
+            block.text for block in message.content
+            if getattr(block, "type", "") == "text"
+        ).strip()
+        if not answer:
+            raise ValueError("Model returned no text content")
+        return format_for_slack(answer)
     except Exception as e:
         print(f"NORI ERROR: {type(e).__name__}: {e}", flush=True)
         return "I'm having trouble connecting right now. Please contact HR directly at hr@umamicomms.com 🌿"
@@ -497,7 +503,7 @@ def slack_events():
 
 @app.route("/health", methods=["GET"])
 def health():
-    return jsonify({"status": "ok", "bot": "Nori - Umami HR Policy Assistant", "version": "4.1"})
+    return jsonify({"status": "ok", "bot": "Nori - Umami HR Policy Assistant", "version": "4.4"})
 
 
 if __name__ == "__main__":
