@@ -374,7 +374,7 @@ def ask_claude(question):
     """Send question to Claude and return formatted response."""
     try:
         message = anthropic_client.messages.create(
-            model=os.environ.get("NORI_MODEL", "claude-sonnet-4-5"),
+            model=os.environ.get("NORI_MODEL", "claude-sonnet-5-5"),
             max_tokens=1024,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": question}]
