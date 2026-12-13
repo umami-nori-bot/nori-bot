@@ -374,13 +374,14 @@ def ask_claude(question):
     """Send question to Claude and return formatted response."""
     try:
         message = anthropic_client.messages.create(
-            model="claude-sonnet-4-5",
+            model=os.environ.get("NORI_MODEL", "claude-sonnet-4-5"),
             max_tokens=1024,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": question}]
         )
         return format_for_slack(message.content[0].text)
     except Exception as e:
+        print(f"NORI ERROR: {type(e).__name__}: {e}", flush=True)
         return "I'm having trouble connecting right now. Please contact HR directly at hr@umamicomms.com 🌿"
 
 
